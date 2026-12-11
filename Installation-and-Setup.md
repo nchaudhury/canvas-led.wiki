@@ -1,6 +1,6 @@
 # Installation and Setup
 
-Canvas LED is a single exe. It does not install anything itself; it needs **OpenRGB** running with its SDK server, which talks to the hardware.
+Canvas LED is a single exe. Download it from [Releases](https://github.com/nchaudhury/canvas-led/releases), where each zip comes with a `SHA256SUMS.txt` to check it against, or [build it yourself](Building-from-Source). It does not install anything itself; it needs **OpenRGB** running with its SDK server, which talks to the hardware.
 
 ## One-click setup (recommended)
 
@@ -41,7 +41,7 @@ Items that need work are shown as `fix` in yellow.
 1. Install OpenRGB: `winget install OpenRGB.OpenRGB`
 2. Close SignalRGB, iCUE and Synapse (and turn off their start at login). They fight over the same USB devices.
 3. Run **only one** OpenRGB, with its SDK server on. If nothing is listening on port 6742, Canvas LED starts `OpenRGB.exe --server` itself (once per session).
-4. Run `canvas-led.exe`. Each OpenRGB zone appears as an item on the canvas.
+4. Download `canvas-led.exe` from [Releases](https://github.com/nchaudhury/canvas-led/releases) and run it. Each OpenRGB zone appears as an item on the canvas.
 
 ## RAM and other SMBus devices
 

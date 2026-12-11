@@ -8,7 +8,7 @@ A small, fast RGB lighting app for Windows. You place your LED strips, fans and 
 
 | | |
 |---|---|
-| **Size** | One ~100 KB exe. Plain C, Win32 and GDI. No runtime, framework or installer |
+| **Size** | One ~110 KB exe. Plain C, Win32 and GDI. No runtime, framework or installer |
 | **CPU** | About 15% of one core at 60 fps with the window open, about 0% minimized or in the tray |
 | **RAM** | About 20 MB |
 | **Frame rate** | 10–144 fps, paced by a high-resolution waitable timer |

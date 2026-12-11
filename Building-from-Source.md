@@ -23,13 +23,18 @@ It asserts that every `UPDATELEDS` payload is well formed and that its color cou
 
 Close the real OpenRGB first, since both use port 6742.
 
+## CI and releases
+
+Every pull request and push to `main` runs GitHub Actions on Windows: it builds with `build.ps1`, checks that the Python tools compile, and runs the app against `mock_openrgb.py` for 15 seconds. Pushing a `v*` tag builds the same way and publishes a release zip with `SHA256SUMS.txt`.
+
 ## Project layout
 
 | Path | Contents |
 |---|---|
 | `src/main.c` | The whole app: UI, effects, OpenRGB client, config |
-| `src/canvas-led.rc`, `.ico` | Window and tray icon |
+| `src/canvas-led.rc`, `.ico` | Window and tray icon, as compressed 16–256 px frames (about 9.5 KB) |
 | `build.ps1` | Build script |
+| `.github/workflows/` | CI and release pipelines |
 | `setup.cmd`, `setup.ps1` | One-click setup |
 | `tools/import_signalrgb.py` | SignalRGB layout import |
 | `tools/mock_openrgb.py` | Fake OpenRGB server for tests |

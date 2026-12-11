@@ -7,7 +7,7 @@
 | UI | Embedded browser engine | Plain Win32 + GDI, software-rendered into one DIB |
 | Effects | HTML canvas pages | Analytic `color = f(u, v, t)` functions, evaluated only at LED positions |
 | Hardware | Its own JS plugin per device | The OpenRGB SDK server (TCP 6742) |
-| Size | Hundreds of MB | One exe of about 100 KB, no runtime |
+| Size | Hundreds of MB | One exe of about 110 KB, no runtime |
 
 ## The model
 
