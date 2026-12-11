@@ -22,13 +22,13 @@ Check OpenRGB's own device list for your exact model. If OpenRGB shows the devic
 | Linear (strips, headers) | n×1 row of LEDs |
 | Matrix (keyboards) | OpenRGB's matrix map, so keys sit in their real positions |
 
-ARGB headers whose length OpenRGB can change show **−** / **+** buttons when selected; the new length is stored in OpenRGB.
+ARGB headers whose length OpenRGB can change show **−** / **+** buttons around their LED count when selected; the new length is stored in OpenRGB.
 
 ## RAM, motherboards and SMBus
 
 RAM sticks and many motherboard controllers sit on **SMBus**. OpenRGB can see them only when:
 
-1. the **[PawnIO](https://pawnio.eu)** driver is installed (`winget install namazso.PawnIO`), and
+1. the **[PawnIO](https://pawnio.eu)** driver is installed (the release exe installs it when it sets up its own OpenRGB; otherwise `winget install namazso.PawnIO`), and
 2. OpenRGB runs **as administrator**.
 
 USB devices work without either. `setup.cmd` handles both; see [Installation and Setup](Installation-and-Setup).

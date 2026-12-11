@@ -7,7 +7,7 @@
 | UI | Embedded browser engine | Plain Win32 + GDI, software-rendered into one DIB |
 | Effects | HTML canvas pages | Analytic `color = f(u, v, t)` functions, evaluated only at LED positions |
 | Hardware | Its own JS plugin per device | The OpenRGB SDK server (TCP 6742) |
-| Size | Hundreds of MB | One exe of about 110 KB, no runtime |
+| Size | Hundreds of MB | One exe, no runtime: ~160 KB, or ~15 MB with OpenRGB bundled |
 
 ## The model
 
@@ -43,9 +43,16 @@ Connecting and enumerating run on a short-lived thread, so the UI never blocks.
 
 - Full repaints only on input; animation ticks repaint just the canvas rectangle.
 - No painting while minimized or in the tray.
-- The preview samples the effect every 4 px and interpolates.
-- Label pixels are cached, so animation frames run no GDI text calls.
+- The preview samples the effect every 4 px and interpolates. Effects that do not vary down the canvas compute one row and copy it.
+- Name tags are rendered once into 8-bit masks and blended each frame, so animation frames run no GDI text calls.
+- The app is built with `-O2`. That costs about 40 KB over `-Os` and roughly halves the drawing time.
 - The steady-state frame is one non-allocating `send()`. No heap allocation per frame.
+
+## Drawing overlapping devices
+
+The canvas is painted in layers rather than device by device: the shade behind devices, outlines, LED halos, LEDs, name tags, then the selection. So no device can dim or hide another, and the shade does not get darker where two devices overlap.
+
+LEDs at the same spot always have the same color, because color depends only on position. The selected device's LEDs are therefore drawn last, with a dark rim.
 
 ## Out of scope, on purpose
 

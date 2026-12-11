@@ -2,14 +2,14 @@
 
 A small, fast RGB lighting app for Windows. You place your LED strips, fans and devices on a canvas, pick an effect, and every LED takes the color under it. It works like SignalRGB's layout canvas, without the bloat.
 
-![Canvas LED main window with the Rainbow Wave effect](images/main-window.png)
+![Canvas LED main window with the Wave effect](images/main-window.png)
 
 ## At a glance
 
 | | |
 |---|---|
-| **Size** | One ~110 KB exe. Plain C, Win32 and GDI. No runtime, framework or installer |
-| **CPU** | About 15% of one core at 60 fps with the window open, about 0% minimized or in the tray |
+| **Size** | One exe. Plain C, Win32 and GDI, with no runtime, framework or installer. The app is ~160 KB; the release exe is ~15 MB because it also carries a trimmed OpenRGB and the PawnIO driver setup |
+| **CPU** | About 8% of one core at 60 fps with the window open, about 0% minimized or in the tray |
 | **RAM** | About 20 MB |
 | **Frame rate** | 10–144 fps, paced by a high-resolution waitable timer |
 | **Hardware** | Through [OpenRGB](https://openrgb.org): Razer, Corsair, Gigabyte, ARGB controllers, RAM, GPUs and more |
@@ -17,8 +17,8 @@ A small, fast RGB lighting app for Windows. You place your LED strips, fans and 
 
 ## Pages
 
-1. [Installation and Setup](Installation-and-Setup): one-click `setup.cmd`, manual setup, starting OpenRGB as admin
-2. [Using the Canvas](Using-the-Canvas): the window, moving, resizing, rotating and hiding devices, the tray
+1. [Installation and Setup](Installation-and-Setup): the standalone exe, one-click `setup.cmd`, manual setup, starting OpenRGB as admin
+2. [Using the Canvas](Using-the-Canvas): the window, moving, resizing, rotating and hiding devices, overlapping devices, undo, saving layouts, the tray
 3. [Effects](Effects): the five effects, speed, brightness, frame rate and colors
 4. [Hardware and OpenRGB](Hardware-and-OpenRGB): what is supported, RAM and SMBus, apps that conflict
 5. [Importing from SignalRGB](Importing-from-SignalRGB): carry your existing layout over
@@ -29,7 +29,7 @@ A small, fast RGB lighting app for Windows. You place your LED strips, fans and 
 
 ## Quick start
 
-1. Double-click **`setup.cmd`** and accept the one UAC prompt.
+1. Download `canvas-led.exe` from [Releases](https://github.com/nchaudhury/canvas-led/releases), close other RGB apps, run it and accept the one UAC prompt.
 2. Canvas LED opens with every OpenRGB zone on the canvas.
 3. Drag devices to where they sit in your case, pick an effect, done. The layout saves itself.
 

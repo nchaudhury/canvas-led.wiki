@@ -8,7 +8,7 @@ SignalRGB uses the same 320×200 canvas, so a layout carries over 1:1, including
 
 ## By hand
 
-With **OpenRGB running** (SDK server on) and **Canvas LED closed**:
+With **OpenRGB running** (SDK server on) and **Canvas LED closed**, from the [source folder](https://github.com/nchaudhury/canvas-led):
 
 ```
 python tools/import_signalrgb.py

@@ -6,10 +6,15 @@ The whole app is one C file, `src/main.c`, plus an icon resource. It builds with
 
 ```
 winget install zig.zig
-./build.ps1
+./build.ps1           # ~160 KB exe; uses an OpenRGB you installed
+./build.ps1 -Bundle   # ~15 MB standalone exe, as released
 ```
 
-`build.ps1` compiles the icon (`src/canvas-led.rc`) and the source, links against the standard Windows libraries (user32, gdi32, ws2_32, comdlg32, advapi32, shell32), and prints the exe size. Flags: `-Os -s` (size-optimized, stripped), `-std=gnu17`, target `x86_64-windows-gnu`, GUI subsystem.
+`build.ps1` compiles the icon (`src/canvas-led.rc`) and the source, links against the standard Windows libraries (user32, gdi32, ws2_32, comdlg32, advapi32, shell32), and prints the exe size. Flags: `-O2 -s` (optimized for speed, stripped), `-std=gnu17`, target `x86_64-windows-gnu`, GUI subsystem.
+
+### The standalone exe
+
+`-Bundle` downloads OpenRGB 1.1 and PawnIO 2.2.0 at pinned versions and checks their SHA-256 hashes. It keeps only the files `OpenRGB --server` loads, compresses them with Windows' own `cabinet.dll`, and embeds them in the exe. Licenses for the bundled parts are in [THIRD-PARTY.md](https://github.com/nchaudhury/canvas-led/blob/main/THIRD-PARTY.md).
 
 ## Test without hardware
 
@@ -25,7 +30,9 @@ Close the real OpenRGB first, since both use port 6742.
 
 ## CI and releases
 
-Every pull request and push to `main` runs GitHub Actions on Windows: it builds with `build.ps1`, checks that the Python tools compile, and runs the app against `mock_openrgb.py` for 15 seconds. Pushing a `v*` tag builds the same way and publishes a release zip with `SHA256SUMS.txt`.
+Every pull request and push to `main` runs GitHub Actions on Windows. It builds the standalone exe, checks that the Python tools compile, runs the app against `mock_openrgb.py` for 15 seconds, and checks that the bundled OpenRGB unpacks and starts its SDK server.
+
+A push to `main` then replaces the rolling `latest` pre-release. Pushing a `v*` tag publishes a numbered release. Both carry `canvas-led.exe`, a zip and `SHA256SUMS.txt`.
 
 ## Project layout
 
@@ -39,5 +46,6 @@ Every pull request and push to `main` runs GitHub Actions on Windows: it builds 
 | `tools/import_signalrgb.py` | SignalRGB layout import |
 | `tools/mock_openrgb.py` | Fake OpenRGB server for tests |
 | `docs/PLAN.md` | Research notes and design |
+| `THIRD-PARTY.md` | Licenses of the software bundled in release builds |
 
 Next: [How It Works](How-It-Works)

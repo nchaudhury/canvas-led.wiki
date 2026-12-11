@@ -1,12 +1,25 @@
 # Installation and Setup
 
-Canvas LED is a single exe. Download it from [Releases](https://github.com/nchaudhury/canvas-led/releases), where each zip comes with a `SHA256SUMS.txt` to check it against, or [build it yourself](Building-from-Source). It does not install anything itself; it needs **OpenRGB** running with its SDK server, which talks to the hardware.
+Canvas LED is a single exe. It talks to your hardware through **OpenRGB**'s SDK server, and the release exe carries a trimmed OpenRGB, so there is nothing else to install.
 
-## One-click setup (recommended)
+## The release exe (recommended)
 
-Double-click **`setup.cmd`** in the Canvas LED folder and accept the one UAC prompt. It checks this PC and fixes only what is missing:
+1. Close SignalRGB, iCUE, Synapse and other RGB apps. They fight over the same devices.
+2. Download `canvas-led.exe` from [Releases](https://github.com/nchaudhury/canvas-led/releases) and put it in a folder of its own; your layout is saved next to it. Each release has a `SHA256SUMS.txt` to check it against.
+3. Run it. If OpenRGB is not installed, it asks once for admin, then:
+   - unpacks its OpenRGB to `Program Files\Canvas LED\`,
+   - installs the **PawnIO** driver if it is missing,
+   - starts the SDK server.
 
-1. Installs **OpenRGB** and the **PawnIO** driver through `winget`, if they are missing.
+An OpenRGB you installed yourself in `C:\Program Files\OpenRGB\` is used first.
+
+The release named `latest` is rebuilt on every push to main. The numbered ones, such as `v0.2.0`, stay as they are.
+
+## One-click setup script
+
+`setup.cmd` also closes rival apps and imports a SignalRGB layout. It is in the [repository](https://github.com/nchaudhury/canvas-led), not in the release zip: download the source and put `canvas-led.exe` in the same folder. Double-click **`setup.cmd`** and accept the one UAC prompt. It checks this PC and fixes only what is missing:
+
+1. Installs **OpenRGB** and the **PawnIO** driver, if they are missing: from the release exe, or through `winget` with an exe you built without the bundle.
 2. Closes SignalRGB, iCUE, Razer Synapse, Mystic Light, RGB Fusion and other RGB apps that fight over the same devices.
 3. Restarts OpenRGB as **one elevated SDK server** (`--server --noautoconnect`) and waits until port 6742 answers.
 4. Imports your SignalRGB layout, if SignalRGB is installed and there is no `canvas-led.cfg` yet (needs Python).
@@ -33,7 +46,7 @@ Items that need work are shown as `fix` in yellow.
 
 ### Requirements of the setup script
 
-- **winget** (App Installer from the Microsoft Store). Without it, setup stops and tells you to install it.
+- **winget** (App Installer from the Microsoft Store), only with an exe that does not carry OpenRGB. Without it, setup stops and tells you to install it.
 - **Python** only for the optional SignalRGB import. Without it the import is skipped and everything else still runs.
 
 ## Manual setup

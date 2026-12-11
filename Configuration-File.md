@@ -18,7 +18,7 @@ fps	54
 
 | Key | Value | Range |
 |---|---|---|
-| `effect` | 0 Solid, 1 Rainbow Wave, 2 Side to Side, 3 Breathing, 4 Spectrum Cycle | 0–4 |
+| `effect` | 0 Solid, 1 Wave, 2 Sweep, 3 Breathe, 4 Cycle | 0–4 |
 | `speed` | Effect speed | 0.1–3.0 |
 | `bright` | Brightness | 0.0–1.0 |
 | `c1`, `c2` | Color 1 and Color 2 as hex `rrggbb` | |
@@ -58,7 +58,7 @@ These come from the [SignalRGB import](Importing-from-SignalRGB).
 
 ## Backing up and resetting
 
-- **Back up:** copy `canvas-led.cfg`.
+- **Back up:** press **Save** (`Ctrl+S`) to write a copy anywhere, and **Load** (`Ctrl+O`) to bring it back. Copying `canvas-led.cfg` works too; it is the same format.
 - **Reset the layout:** close Canvas LED and delete or rename `canvas-led.cfg`. Every zone starts again at a default position.
 
 Next: [Troubleshooting](Troubleshooting)

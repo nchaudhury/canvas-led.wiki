@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with the probe; it checks the usual causes and changes nothing:
+If you have the source folder, start with the probe. It checks the usual causes and changes nothing:
 
 ```
 setup.cmd -Probe
@@ -8,15 +8,15 @@ setup.cmd -Probe
 
 Then run `setup.cmd` to fix whatever it reports.
 
-## The header says "OpenRGB offline · retrying"
+## The top row says "OpenRGB offline · retrying"
 
 Canvas LED cannot reach the SDK server on `127.0.0.1:6742`.
 
-- Make sure OpenRGB is installed in `C:\Program Files\OpenRGB\`. Canvas LED starts it from there once per session.
+- Canvas LED starts OpenRGB once per session: yours from `C:\Program Files\OpenRGB\`, or the one inside the release exe. If you declined the UAC prompt, restart Canvas LED to get it again.
 - If you start OpenRGB yourself, enable **SDK Server** (or start it with `--server`).
 - Check nothing else is using port 6742.
 
-## The canvas is empty: "Start OpenRGB with its SDK server enabled…"
+## The canvas is empty: "No devices yet…"
 
 OpenRGB is not running or its server is off. See above.
 
@@ -49,9 +49,17 @@ Select it and press `+` / `−` (Shift for steps of 10). The buttons only appear
 
 That is intended: **X** hides Canvas LED to the tray. Right-click the tray icon and choose **Exit** to quit.
 
+## A device has no name tag
+
+There is no free spot for it next to that device. Point at the device or select it and the tag appears. See [Overlapping devices](Using-the-Canvas#overlapping-devices).
+
+## I click one device but another is selected
+
+They overlap. Click again in the same spot to step to the one underneath, or pick it in the device list.
+
 ## The layout is messed up
 
-Close Canvas LED, then delete or rename `canvas-led.cfg` to start fresh, or re-run the [SignalRGB import](Importing-from-SignalRGB).
+`Ctrl+Z` undoes recent changes. To start over, close Canvas LED, then delete or rename `canvas-led.cfg` to start fresh, or re-run the [SignalRGB import](Importing-from-SignalRGB).
 
 ## setup.cmd says winget is missing
 
