@@ -1,64 +1,67 @@
 # Configuration File
 
-Canvas LED keeps everything in **`canvas-led.cfg`**, next to `canvas-led.exe`. It is written automatically on every change; you never need to edit it. It is plain text with **tab-separated** fields, one setting per line.
+You never need to edit this by hand.
 
-Writes go to a temporary file that is then renamed into place, so the file is never half-written.
+- **`canvas-led.cfg`**, next to the exe, holds what is on screen. It updates itself after every change.
+- **Layout files** you [save](Using-the-Canvas#save) have the same format, minus the window settings.
 
-## Settings lines
+**Back up:** copy `canvas-led.cfg`, or use **Save as**.
+**Start over:** exit Canvas LED from the tray, then delete or rename `canvas-led.cfg`.
 
-```
-effect	1
-speed	1.015
-bright	1.000
-c1	f6000f
-c2	ffffff
-rainbow	1
-fps	54
-```
+## Format
 
-| Key | Value | Range |
-|---|---|---|
-| `effect` | 0 Solid, 1 Wave, 2 Sweep, 3 Breathe, 4 Cycle | 0–4 |
-| `speed` | Effect speed | 0.1–3.0 |
-| `bright` | Brightness | 0.0–1.0 |
-| `c1`, `c2` | Color 1 and Color 2 as hex `rrggbb` | |
-| `rainbow` | 1 = Color 1 cycles through the rainbow | 0 or 1 |
-| `fps` | Frame rate | 10–144 |
+Plain text, one entry per line, with **tabs** between fields. The `effect` line comes first. Numbers out of range are clamped.
 
-Values out of range are clamped when loaded.
-
-## `item` lines: where each zone sits
-
-```
-item	<x>	<y>	<sx>	<sy>	<rot>	<hidden>	<key>
-item	168.00	105.00	8.625	9.000	0	0	ENE DRAM|I2C: PawnIO SMBus PIIX4 0, address 0x71|DRAM
-```
-
-| Field | Meaning |
+| Line | Fields |
 |---|---|
-| `x`, `y` | Top-left position in canvas units (canvas is 320×200) |
-| `sx`, `sy` | Horizontal and vertical scale, 0.2–60 |
-| `rot` | Rotation in quarter turns: 0, 1, 2, 3 = 0°, 90°, 180°, 270° |
-| `hidden` | 1 = hidden, LEDs off. Older files leave this field out |
-| `key` | `device name|location|zone name`, as OpenRGB reports them. ARGB components add `#n` |
+| `effect` | The effect in use, 0 to 10, in the order of the [effects table](Effects) |
+| `speed`, `bright`, `c1`, `c2`, `rainbow` | The current preset's settings. They count only in files without `preset` lines |
+| `fps` | Frame rate, 10 to 144 |
+| `preset` | [One preset](#preset-lines) of one effect |
+| `item` | [One device](#item-lines) on the canvas |
+| `own` | A device's own color: `rrggbb`, key. Comes after its `item` |
+| `shape` | [A fan or strip](#shape-lines) on a shared header |
+| `closed`, `snap`, `side` | Folded cards, Snap to grid and panel width. Only in `canvas-led.cfg` |
+| `file` | 1 if it has unsaved changes, then the path of the open layout. Only in `canvas-led.cfg` |
 
-## `shape` lines: ARGB components
-
-```
-shape	<key>	<name>	<w>	<h>	<x,y x,y ...>
-```
-
-A component is a fan or strip on an ARGB channel. `w`×`h` is its LED grid, and the coordinates list each LED's cell **in physical order** along the chain. For example, a 16-LED ring fan on an 8×8 grid:
+## Preset lines
 
 ```
-shape	…|Channel 1#0	Top Intake	8	8	1,5 2,6 3,7 4,7 5,6 6,5 7,4 7,3 6,2 5,1 4,0 3,0 2,1 1,2 0,3 0,4
+preset  <effect>  <slot 0-3>  <1 if last used>  <settings>
 ```
 
-These come from the [SignalRGB import](Importing-from-SignalRGB).
+The settings are one field, separated by spaces:
 
-## Backing up and resetting
+`speed bright c1 c2 rainbow angle flip centerX centerY time size fade`
 
-- **Back up:** press **Save** (`Ctrl+S`) to write a copy anywhere, and **Load** (`Ctrl+O`) to bring it back. Copying `canvas-led.cfg` works too; it is the same format.
-- **Reset the layout:** close Canvas LED and delete or rename `canvas-led.cfg`. Every zone starts again at a default position.
+- `speed` is 0 to 3. `bright`, `centerX` and `centerY` are 0 to 1.
+- `flip` is the effect's switch: Two colors, One way or Reverse.
+- `size` and `fade` are its two own sliders, such as Comet's Size and Fade or Wave's Length and Saturation.
+- `time` is the moment a frozen effect stands still at.
 
-Next: [Troubleshooting](Troubleshooting)
+## Item lines
+
+```
+item  <x>  <y>  <scale x>  <scale y>  <rotation>  <hidden>  <key>
+```
+
+- `x` and `y` are the top-left corner on the 320×200 canvas.
+- The scales are 0.2 to 60 units per LED.
+- `rotation` is 0 to 3 quarter turns clockwise.
+- `key` is `device|location|zone`, as OpenRGB reports them. This is how a device keeps its place, even after being unplugged.
+
+## Shape lines
+
+```
+shape  <key>#<n>  <name>  <width>  <height>  <x,y x,y ...>
+```
+
+Splits one header into its fans and strips. `n` counts from 0 along the chain. Width and height are the LED grid, and the list gives each LED's cell in wiring order. A 16-LED fan:
+
+```
+shape  …|Channel 1#0  Top Intake  8  8  1,5 2,6 3,7 4,7 5,6 6,5 7,4 7,3 6,2 5,1 4,0 3,0 2,1 1,2 0,3 0,4
+```
+
+The [SignalRGB import](Importing-from-SignalRGB) writes these for you.
+
+**See also:** [Using the Canvas](Using-the-Canvas) · [How It Works](How-It-Works)

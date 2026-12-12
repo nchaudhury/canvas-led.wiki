@@ -1,42 +1,32 @@
 # Canvas LED
 
-A small, fast RGB lighting app for Windows. You place your LED strips, fans and devices on a canvas, pick an effect, and every LED takes the color under it. It works like SignalRGB's layout canvas, without the bloat.
+A small, fast RGB lighting app for Windows. Place your fans, strips and devices on a canvas, pick an effect, and every LED takes the color under it.
 
-![Canvas LED main window with the Wave effect](images/main-window.png)
-
-## At a glance
-
-| | |
-|---|---|
-| **Size** | One exe. Plain C, Win32 and GDI, with no runtime, framework or installer. The app is ~160 KB; the release exe is ~15 MB because it also carries a trimmed OpenRGB and the PawnIO driver setup |
-| **CPU** | About 8% of one core at 60 fps with the window open, about 0% minimized or in the tray |
-| **RAM** | About 20 MB |
-| **Frame rate** | 10–144 fps, paced by a high-resolution waitable timer |
-| **Hardware** | Through [OpenRGB](https://openrgb.org): Razer, Corsair, Gigabyte, ARGB controllers, RAM, GPUs and more |
-| **Layouts** | Same 320×200 canvas as SignalRGB, so layouts import 1:1 |
-
-## Pages
-
-1. [Installation and Setup](Installation-and-Setup): the standalone exe, one-click `setup.cmd`, manual setup, starting OpenRGB as admin
-2. [Using the Canvas](Using-the-Canvas): the window, moving, resizing, rotating and hiding devices, overlapping devices, undo, saving layouts, the tray
-3. [Effects](Effects): the five effects, speed, brightness, frame rate and colors
-4. [Hardware and OpenRGB](Hardware-and-OpenRGB): what is supported, RAM and SMBus, apps that conflict
-5. [Importing from SignalRGB](Importing-from-SignalRGB): carry your existing layout over
-6. [Configuration File](Configuration-File): the `canvas-led.cfg` format
-7. [Troubleshooting](Troubleshooting): common problems and fixes
-8. [Building from Source](Building-from-Source): build with Zig, test without hardware
-9. [How It Works](How-It-Works): design, the OpenRGB protocol and performance rules
+![The Canvas LED window with the Wave effect](images/main-window.png)
 
 ## Quick start
 
-1. Download `canvas-led.exe` from [Releases](https://github.com/nchaudhury/canvas-led/releases), close other RGB apps, run it and accept the one UAC prompt.
-2. Canvas LED opens with every OpenRGB zone on the canvas.
-3. Drag devices to where they sit in your case, pick an effect, done. The layout saves itself.
+1. Close SignalRGB, iCUE, Synapse and other RGB apps.
+2. Download `canvas-led.exe` from [Releases](https://github.com/nchaudhury/canvas-led/releases) into its own folder, run it and accept the UAC prompt.
+3. Drag each device to where it sits in your case and pick an effect. Your changes save themselves.
 
-## What it deliberately leaves out
+## Find your way
 
-Game integrations, a plugin store, macros, cooling control, monitoring, an HTML effect engine and accounts.
+| I want to… | Go to |
+|---|---|
+| Install it, or start it with Windows | [Installation and Setup](Installation-and-Setup) |
+| Move, resize, rotate, hide or color a device | [Using the Canvas](Using-the-Canvas) |
+| Choose an effect and make it my own | [Effects](Effects) |
+| Know if my hardware works | [Hardware and OpenRGB](Hardware-and-OpenRGB) |
+| Bring my SignalRGB layout along | [Importing from SignalRGB](Importing-from-SignalRGB) |
+| Fix a problem | [Troubleshooting](Troubleshooting) |
+| Read or edit a layout file | [Configuration File](Configuration-File) |
+| See how it works, or build it | [How It Works](How-It-Works), [Building from Source](Building-from-Source) |
 
-## License
+## At a glance
 
-MIT
+- **One exe.** The app is about 170 KB. The download is about 15 MB because it also carries [OpenRGB](Hardware-and-OpenRGB), which talks to your devices.
+- **Light.** About 8% of one CPU core at 60 fps, about 0% in the tray, and about 20 MB of RAM.
+- **Focused.** No game integrations, store, macros, cooling control, monitoring or accounts, on purpose.
+
+Free and open source under the MIT license.

@@ -1,66 +1,70 @@
 # Troubleshooting
 
-If you have the source folder, start with the probe. It checks the usual causes and changes nothing:
+Most problems come from **another RGB app** or **a second OpenRGB**. [`setup.cmd`](Installation-and-Setup#the-setup-script) finds and fixes both.
 
-```
-setup.cmd -Probe
-```
+## Connection and devices
 
-Then run `setup.cmd` to fix whatever it reports.
+### "OpenRGB offline" or "No devices yet"
 
-## The top row says "OpenRGB offline · retrying"
+Canvas LED starts OpenRGB once per run. If you declined the UAC prompt, exit from the tray and start it again. If you run OpenRGB yourself, turn on its SDK server on port 6742.
 
-Canvas LED cannot reach the SDK server on `127.0.0.1:6742`.
+### A device is missing
 
-- Canvas LED starts OpenRGB once per session: yours from `C:\Program Files\OpenRGB\`, or the one inside the release exe. If you declined the UAC prompt, restart Canvas LED to get it again.
-- If you start OpenRGB yourself, enable **SDK Server** (or start it with `--server`).
-- Check nothing else is using port 6742.
+- It may be hidden. Look for a crossed-out eye in **Devices**, select it and switch **Visible** on.
+- **RAM or motherboard:** it needs [PawnIO and an admin OpenRGB](Hardware-and-OpenRGB#ram-and-motherboards).
+- **USB device:** [another app](Hardware-and-OpenRGB#one-app-at-a-time) may be holding it.
+- If OpenRGB does not support it, Canvas LED cannot show it.
 
-## The canvas is empty: "No devices yet…"
+### Windows asks for permission every time
 
-OpenRGB is not running or its server is off. See above.
+Canvas LED is starting OpenRGB as admin. [Let Windows start it](Installation-and-Setup#start-with-windows) instead.
 
-## Some devices are missing
+### setup.cmd says winget is missing
 
-- **RAM or motherboard zones:** OpenRGB must run **as administrator** with **PawnIO** installed. See [Hardware and OpenRGB](Hardware-and-OpenRGB#ram-motherboards-and-smbus).
-- **A USB device:** another RGB app has it. Close SignalRGB, iCUE, Synapse and the rest.
-- **Not in OpenRGB at all:** OpenRGB does not support that model yet. Canvas LED can only show what OpenRGB reports.
-- Scroll the device list: a device may be **hidden**. Select it and press **Show**.
+Use the release exe, which carries all it needs. Or install **App Installer** from the Microsoft Store.
 
-## LEDs flicker or show the wrong colors
+## Lights
 
-Two programs are driving the same device. Usual causes:
+### LEDs flicker or show the wrong colors
 
-- another RGB app running in the background,
-- **two OpenRGB instances** (one normal, one elevated),
-- two copies of Canvas LED running.
+Two programs are driving them. Close [the other one](Hardware-and-OpenRGB#one-app-at-a-time).
 
-`setup.cmd` closes the rivals and leaves exactly one elevated OpenRGB.
+### Everything goes dark when I click a device
 
-## A UAC prompt appears every time
+That is how you [find the real one](Using-the-Canvas#select): it blinks blue for two seconds, then the effect returns.
 
-Canvas LED launches OpenRGB elevated when it is not already running. Register the scheduled task in [Installation and Setup](Installation-and-Setup#start-openrgb-as-admin-at-login-without-a-uac-prompt) to start it at login without a prompt.
+### An LED blinks when the effect fades
 
-## An ARGB strip has the wrong number of LEDs
+Some LEDs can only be on or off. Give that device [its own color](Using-the-Canvas#give-a-device-its-own-color).
 
-Select it and press `+` / `−` (Shift for steps of 10). The buttons only appear when OpenRGB allows the zone's length to be changed.
+### Razer ARGB strips stay dark or stuck on one color
 
-## I closed the window but the LEDs are still on
+The controller can wake up in the wrong mode after a power cut. Version 0.7.0 and later fix that when they connect, so [update](Installation-and-Setup#install) and restart Canvas LED.
 
-That is intended: **X** hides Canvas LED to the tray. Right-click the tray icon and choose **Exit** to quit.
+### A strip has the wrong number of LEDs
 
-## A device has no name tag
+Select it and press `+` or `−`. See [Change](Using-the-Canvas#change).
 
-There is no free spot for it next to that device. Point at the device or select it and the tag appears. See [Overlapping devices](Using-the-Canvas#overlapping-devices).
+### The effect does not move
 
-## I click one device but another is selected
+**Speed** is at 0, which [freezes it](Effects#settings). Solid moves only with **Rainbow** on.
 
-They overlap. Click again in the same spot to step to the one underneath, or pick it in the device list.
+## The window
 
-## The layout is messed up
+### I closed it but the lights are still on
 
-`Ctrl+Z` undoes recent changes. To start over, close Canvas LED, then delete or rename `canvas-led.cfg` to start fresh, or re-run the [SignalRGB import](Importing-from-SignalRGB).
+It is in the [tray](Using-the-Canvas#the-tray). Right-click the icon and choose **Exit** to quit.
 
-## setup.cmd says winget is missing
+### I click one device and get another
 
-Install **App Installer** from the Microsoft Store, then run setup again.
+They overlap. Click again for the one underneath, or pick it in **Devices**.
+
+### A device has no name tag
+
+There is no free space around it. Point at it or select it to see the tag.
+
+### My layout is a mess
+
+Press `Ctrl+Z` to step back, or **Load** a saved layout. To begin again, see [Start over](Configuration-File).
+
+**Still stuck?** [Open an issue](https://github.com/nchaudhury/canvas-led/issues).

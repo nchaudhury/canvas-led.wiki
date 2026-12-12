@@ -1,59 +1,46 @@
 # How It Works
 
-## Canvas LED compared with SignalRGB
+Canvas LED is one C file using plain Win32 and GDI. There is no browser engine, framework or runtime. It works out the colors, and [OpenRGB](Hardware-and-OpenRGB) passes them to the hardware.
 
-| Concern | SignalRGB | Canvas LED |
-|---|---|---|
-| UI | Embedded browser engine | Plain Win32 + GDI, software-rendered into one DIB |
-| Effects | HTML canvas pages | Analytic `color = f(u, v, t)` functions, evaluated only at LED positions |
-| Hardware | Its own JS plugin per device | The OpenRGB SDK server (TCP 6742) |
-| Size | Hundreds of MB | One exe, no runtime: ~160 KB, or ~15 MB with OpenRGB bundled |
+## Each frame
 
-## The model
+An effect is a function: position and time in, color out. Each frame the app
 
-- The canvas is **320×200 units**, the same as SignalRGB.
-- Each **OpenRGB zone** is one canvas item with a position, separate X and Y scales and a rotation in 90° steps.
-- An item's LED grid depends on the zone type: linear n×1, the matrix map for matrix zones, 1×1 for single zones. ARGB channels can be split into components with their own shapes.
-- Each frame, every LED's canvas position is worked out from its grid cell, the item's scale and rotation, and the effect is evaluated there.
+1. works out where every LED sits on the canvas,
+2. asks the effect for the color at that point,
+3. sends the colors to OpenRGB, if any changed or a second has passed,
+4. redraws the canvas, if the window is visible.
 
-## Frame loop
+So a frame costs a few hundred function calls, not a full image. The preview uses the same function, which is why the screen and the hardware match.
 
-```
-waitable timer tick (absolute schedule, 10–144 fps)
-  └─ for each LED: color = effect(u, v, t) × brightness
-  └─ if any color changed, or 1 s since last send:
-        one UPDATELEDS packet per controller, all in a single send()
-  └─ if the window is visible: redraw the canvas rectangle only
-```
+## Why it stays light
 
-## OpenRGB protocol used
+- Nothing is drawn while the window is minimized or in the tray.
+- Animation redraws only the canvas. The rest repaints when you use it.
+- The preview samples every 4 pixels and blends in between.
+- All colors go out in a single send, with no memory allocated per frame.
+- A high-resolution timer paces the frames. Mouse movement adds no extra ones.
 
-OpenRGB SDK protocol up to v4: little-endian, with a 16-byte `ORGB` header.
+## Overlapping devices
 
-1. Connect, send `40 REQUEST_PROTOCOL_VERSION`, use min(4, server version).
-2. `50 SET_CLIENT_NAME` ("Canvas LED"), then `0 REQUEST_CONTROLLER_COUNT`.
-3. `1 REQUEST_CONTROLLER_DATA` for each controller: zones (name, type, LED count, matrix map) and LED/color counts.
-4. `1100 SETCUSTOMMODE`, plus `1101 UPDATEMODE` with the parsed **Direct** mode (OpenRGB 0.9 does not apply SETCUSTOMMODE by itself).
-5. Each frame: one `1050 UPDATELEDS` per controller, all in one `send()`, only when colors changed (plus a 1 s keepalive).
-6. `1000 RESIZEZONE` sets an ARGB strip's length. Any unsolicited packet from the server (`100 DEVICE_LIST_UPDATED`) triggers a re-enumeration.
+The canvas is painted in layers: shading, outlines, glow, LEDs, then name tags. No device can cover another. The selected device's LEDs are drawn last, with a dark rim.
 
-Connecting and enumerating run on a short-lived thread, so the UI never blocks.
+## Talking to OpenRGB
 
-## Performance rules
+Canvas LED is a client of OpenRGB's SDK server at `127.0.0.1:6742`, using protocol version 4 or lower.
 
-- Full repaints only on input; animation ticks repaint just the canvas rectangle.
-- No painting while minimized or in the tray.
-- The preview samples the effect every 4 px and interpolates. Effects that do not vary down the canvas compute one row and copy it.
-- Name tags are rendered once into 8-bit masks and blended each frame, so animation frames run no GDI text calls.
-- The app is built with `-O2`. That costs about 40 KB over `-Os` and roughly halves the drawing time.
-- The steady-state frame is one non-allocating `send()`. No heap allocation per frame.
+| Step | Packet |
+|---|---|
+| Agree on a version and say who we are | `40`, `50` |
+| Read the number of devices, then each one | `0`, `1` |
+| Switch each device to Direct mode | `1100`, `1101` |
+| Send colors, one packet per device | `1050` |
+| Change a strip's length | `1000` |
 
-## Drawing overlapping devices
+- Any message the server sends on its own means the device list changed, so Canvas LED reads it again.
+- Razer's ARGB controller first gets one USB command of its own, because OpenRGB 1.1 can [leave it in the wrong mode](Troubleshooting#razer-argb-strips-stay-dark-or-stuck-on-one-color).
+- Connecting runs on its own thread, so the window never freezes.
 
-The canvas is painted in layers rather than device by device: the shade behind devices, outlines, LED halos, LEDs, name tags, then the selection. So no device can dim or hide another, and the shade does not get darker where two devices overlap.
+More detail is in the [design notes](https://github.com/nchaudhury/canvas-led/blob/main/docs/PLAN.md).
 
-LEDs at the same spot always have the same color, because color depends only on position. The selected device's LEDs are therefore drawn last, with a dark rim.
-
-## Out of scope, on purpose
-
-Game integrations, a plugin store, macros, cooling, monitoring, an HTML effect engine and accounts.
+**See also:** [Building from Source](Building-from-Source) · [Configuration File](Configuration-File)

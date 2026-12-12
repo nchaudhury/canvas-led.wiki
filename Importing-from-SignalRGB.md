@@ -1,42 +1,27 @@
 # Importing from SignalRGB
 
-SignalRGB uses the same 320×200 canvas, so a layout carries over 1:1, including ARGB fan and strip components with their LED shapes and channel lengths.
+SignalRGB uses the same 320×200 canvas, so your layout carries over as it is: positions, fans and strips with their shapes, names and strip lengths.
 
-## Automatic
+## The easy way
 
-`setup.cmd` imports your layout on its own when SignalRGB is installed, Python is available and there is no `canvas-led.cfg` yet.
+Run [`setup.cmd`](Installation-and-Setup#the-setup-script). It imports your layout if SignalRGB is on this PC, [Python](https://www.python.org) is installed and there is no `canvas-led.cfg` yet.
 
 ## By hand
 
-With **OpenRGB running** (SDK server on) and **Canvas LED closed**, from the [source folder](https://github.com/nchaudhury/canvas-led):
+With OpenRGB running and Canvas LED closed (tray icon → **Exit**), run this in the [source](https://github.com/nchaudhury/canvas-led) folder:
 
 ```
 python tools/import_signalrgb.py
 ```
 
-To write somewhere other than the default `canvas-led.cfg` next to the exe:
+It writes `canvas-led.cfg` in that folder. If your exe is elsewhere, add the path: `python tools/import_signalrgb.py "D:\Canvas LED\canvas-led.cfg"`. An existing file is kept as `canvas-led.cfg.bak`.
 
-```
-python tools/import_signalrgb.py path\to\canvas-led.cfg
-```
+## Good to know
 
-## What it does
+- It prints what it did with each device. Anything it could not match is placed automatically, so [drag it into place](Using-the-Canvas#change).
+- SignalRGB's effects do not come along. You start with [Sweep](Effects), in the colors of SignalRGB's *Side to Side* effect.
+- Angles are rounded to the nearest 90°.
+- The Razer DeathAdder V3 Pro is always skipped. Place it yourself.
+- SignalRGB can stay installed, but [must not run](Hardware-and-OpenRGB#one-app-at-a-time) at the same time.
 
-1. Reads SignalRGB's settings from the registry (`HKCU\Software\WhirlwindFX\SignalRgb`).
-2. Matches each SignalRGB device to an OpenRGB controller, first by USB VID/PID, then by serial.
-3. Writes:
-   - one item per OpenRGB zone, placed where SignalRGB had the device,
-   - ARGB channel **components** (fans, strips) with their LED shapes, as `shape` lines,
-   - the current effect's colors and brightness.
-
-Fans and strips you named in SignalRGB keep their names, so the canvas shows labels like *Top Intake* and *Front Up Strip*.
-
-![An imported layout with fans and strips](images/main-window.png)
-
-## After importing
-
-- Open Canvas LED and check each device lines up. Move anything that did not match.
-- Devices that OpenRGB does not report are skipped.
-- SignalRGB can stay installed, but it must not run at the same time. See [Hardware and OpenRGB](Hardware-and-OpenRGB).
-
-Next: [Configuration File](Configuration-File)
+**See also:** [Using the Canvas](Using-the-Canvas) · [Configuration File](Configuration-File)

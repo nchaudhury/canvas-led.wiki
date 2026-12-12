@@ -1,11 +1,18 @@
 **[Canvas LED](Home)**
 
-- [Installation and Setup](Installation-and-Setup)
-- [Using the Canvas](Using-the-Canvas)
+**Use it**
+- [Install](Installation-and-Setup)
+- [Canvas](Using-the-Canvas)
 - [Effects](Effects)
-- [Hardware and OpenRGB](Hardware-and-OpenRGB)
-- [Importing from SignalRGB](Importing-from-SignalRGB)
-- [Configuration File](Configuration-File)
 - [Troubleshooting](Troubleshooting)
-- [Building from Source](Building-from-Source)
-- [How It Works](How-It-Works)
+
+**Your hardware**
+- [Hardware and OpenRGB](Hardware-and-OpenRGB)
+- [Import from SignalRGB](Importing-from-SignalRGB)
+
+**Under the hood**
+- [Configuration file](Configuration-File)
+- [How it works](How-It-Works)
+- [Build from source](Building-from-Source)
+
+[Download](https://github.com/nchaudhury/canvas-led/releases)

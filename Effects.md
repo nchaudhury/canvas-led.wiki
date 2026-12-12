@@ -1,53 +1,46 @@
 # Effects
 
-Every effect is a function `color = f(u, v, t)` of a position on the canvas and time. Each frame the app evaluates it once per LED, at that LED's canvas position, so whatever you see on the canvas is what the hardware shows.
+Click a tile to switch effect. Each LED takes the effect's color at its [place on the canvas](Using-the-Canvas), so moving a device changes what it shows.
 
-## The five effects
+![The eleven effect tiles](images/effects.png)
 
-Pick one from the tiles at the top of the panel. Each tile shows a still of its effect in your own colors.
-
-| Effect | What it does | Colors used |
-|---|---|---|
-| **Solid** | One steady color everywhere | Color 1 (or the rainbow hue) |
-| **Wave** | A rainbow that flows diagonally across the canvas | Its own hues |
-| **Sweep** | A soft edge sweeps left and right; Color 1 on one side, Color 2 on the other | Color 1 and Color 2 |
-| **Breathe** | Color 1 fades smoothly in and out | Color 1 (or the rainbow hue) |
-| **Cycle** | The whole canvas moves slowly through every hue together | Its own hues |
-
-### Wave
-
-![Wave](images/main-window.png)
-
-### Sweep
-
-![Sweep, with the edge partway across](images/effect-sweep.png)
-
-### Cycle
-
-![Cycle](images/effect-cycle.png)
+| Effect | What it does | Colors | Its own settings |
+|---|---|---|---|
+| **Solid** | One steady color | 1 | |
+| **Wave** | A rainbow flows across | Rainbow, or 2 | Length, Saturation, Direction, Two colors |
+| **Sweep** | An edge between two colors goes back and forth | 2 | Blend, Direction, One way |
+| **Breathe** | Fades in and out | 1 + background | Minimum |
+| **Cycle** | Everything changes hue together | Rainbow | Saturation, Reverse |
+| **Comet** | A bright head with a fading tail | 1 + background | Size, Fade, Direction |
+| **Ripple** | Rings spread from a point | 2 | Spacing, Ring width, Center, Reverse |
+| **Spin** | A rainbow turns around a point | Rainbow | Saturation, Center, Reverse |
+| **Twinkle** | Spots light up and fade | 1 + background | Size, Density |
+| **Fire** | Rising flames | Flame | Width, Height, Direction |
+| **Ocean Wave** | A comet that surges and lingers | 1 + background | Size, Fade, Direction |
 
 ## Settings
 
-| Setting | Range | Notes |
-|---|---|---|
-| **Speed** | 0.1× – 3.0× | How fast every effect moves |
-| **Brightness** | 0 – 100% | Applies to all LEDs |
-| **Frame rate** | 10 – 144 fps | How often colors are computed and sent. Higher is smoother and costs more CPU; 30–60 is plenty for most effects |
-| **Colors** | One or two swatches | Only the colors the effect uses are shown. Click a swatch to open the [color picker](#picking-a-color) |
-| **Rainbow** | On / off | Replaces Color 1 with a hue that slowly cycles, for Solid, Sweep and Breathe. Picking a new Color 1 turns it off |
+Only the settings the effect uses are shown or enabled.
 
-Drag a slider or click anywhere on it. All settings save to `canvas-led.cfg` straight away, and `Ctrl+Z` undoes a change.
+| Setting | What it does |
+|---|---|
+| **Speed** | 0 to 3×. At 0 the effect freezes where it is |
+| **Brightness** | Dims the effect. Devices with [their own color](Using-the-Canvas#give-a-device-its-own-color) ignore it |
+| **Frame rate** | 10 to 144 fps, shared by all effects. 30 to 60 is plenty for most |
+| **Rainbow** | Replaces the first color with a slowly changing hue |
+| **Direction** | 0° is right, 90° is up. Scroll over the slider for single degrees, with `Shift` for 10 |
+| **Center X**, **Center Y** | Where Ripple and Spin start. A dot marks it on the canvas |
 
-Wave and Cycle use the full spectrum, so Colors and Rainbow are greyed out for them.
+## Presets
 
-## Picking a color
+Every effect has four presets, **1** to **4**. Your changes go straight into the selected one, so there is nothing to save. An effect comes back with the preset you last used.
 
-![The color picker open under the swatches](images/color-picker.png)
+Presets hold everything except the frame rate. They are part of the [layout](Using-the-Canvas#save), and `Ctrl+Z` undoes changes to them.
 
-Drag in the square for saturation and brightness, drag the bar for the hue, or click one of the eight presets. The LEDs follow as you drag. Click outside the picker or press `Esc` to close it.
+## Colors
 
-## Why it is cheap
+![The color picker](images/color-picker.png)
 
-Effects never render a full image for the hardware: a frame is a few hundred function calls, one per LED. The on-screen preview samples the same function every 4 pixels and interpolates between them, copies rows for effects that do not change down the canvas, and is skipped entirely while the window is hidden. Packets go to OpenRGB only when a color changed, plus a keepalive every second.
+Click a color to open the picker. Drag in the square and the hue bar, or click a ready-made color. The LEDs follow as you drag. Click outside it or press `Esc` to close.
 
-Next: [Hardware and OpenRGB](Hardware-and-OpenRGB)
+**See also:** [How effects work](How-It-Works#each-frame) · [Preset format](Configuration-File#preset-lines)
