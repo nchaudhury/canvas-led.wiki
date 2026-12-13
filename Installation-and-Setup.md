@@ -1,59 +1,67 @@
 # Installation and Setup
 
-Most people only need the first section.
-
 ## Install
 
-1. Close SignalRGB, iCUE, Synapse and other RGB apps. [They fight over the same devices](Hardware-and-OpenRGB#one-app-at-a-time).
-2. Download `canvas-led.exe` from [Releases](https://github.com/nchaudhury/canvas-led/releases) into a folder of its own. Your layout is saved next to it.
-3. Run it and accept the UAC prompt.
+1. Close SignalRGB, iCUE, Synapse and [other RGB apps](Hardware-and-OpenRGB#one-app-at-a-time).
+2. Download an exe from [Releases](https://github.com/nchaudhury/canvas-led/releases) into a folder of its own. Your layout is saved next to it.
+3. Run it.
 
-If you have no OpenRGB in `C:\Program Files\OpenRGB\`, the exe unpacks its own copy to `C:\Program Files\Canvas LED\` and installs the PawnIO driver if it is missing. If you have one, it uses yours.
+| Download | Size | Choose it if |
+|---|---|---|
+| `canvas-led.exe` | 15 MB | You have no [OpenRGB](Hardware-and-OpenRGB), or are not sure |
+| `canvas-led-lite.exe` | 110 KB | You already have OpenRGB |
 
-**To update,** right-click the tray icon, choose **Exit**, and replace the exe. Your layout stays.
+With no OpenRGB on your PC, `canvas-led.exe` asks for admin once and [sets it up](#what-it-changes-on-your-pc). If you have OpenRGB in `C:\Program Files\OpenRGB\`, it uses yours.
 
-**Which release?** Numbered ones never change. `latest` is rebuilt on every change to the code.
+**Update:** right-click the tray icon, choose **Exit**, and replace the exe. Your layout stays.
 
-**To check a download,** compare it with the release's `SHA256SUMS.txt`, or prove it was built from this source:
-
-```
-gh attestation verify canvas-led.exe --repo nchaudhury/canvas-led
-```
+**Check a download:** see [Releases](Building-from-Source#releases).
 
 Next: [place your devices](Using-the-Canvas).
 
 ## Start with Windows
 
-Right-click the tray icon and choose **Start with Windows**. Canvas LED then starts in the tray at sign-in.
+Right-click the tray icon and choose **Start with Windows**.
 
-It also has to start OpenRGB as admin, which shows a UAC prompt. To avoid that, let Windows start OpenRGB. Run this once in an **administrator** PowerShell:
+The OpenRGB that Canvas LED sets up then starts too, without a prompt. If you use your own OpenRGB and get a UAC prompt each time, install the MSI from [openrgb.org](https://openrgb.org), which adds a Windows service.
+
+**Made the scheduled task from an older version of this page?** If OpenRGB has a service, remove the task in an administrator PowerShell, because two copies conflict:
 
 ```powershell
-$exe = 'C:\Program Files\OpenRGB\OpenRGB.exe'   # if Canvas LED unpacked its own: 'C:\Program Files\Canvas LED\OpenRGB-1.1\OpenRGB.exe'
-$u = "$env:USERDOMAIN\$env:USERNAME"
-Register-ScheduledTask -TaskName 'OpenRGB Server (Canvas LED)' `
-  -Action (New-ScheduledTaskAction -Execute $exe -WorkingDirectory (Split-Path $exe) -Argument '--server --server-host 127.0.0.1 --noautoconnect') `
-  -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $u) `
-  -Principal (New-ScheduledTaskPrincipal -UserId $u -LogonType Interactive -RunLevel Highest) `
-  -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries)
+Unregister-ScheduledTask -TaskName 'OpenRGB Server (Canvas LED)'
 ```
-
-Skip this if OpenRGB already starts on its own: two copies conflict.
 
 ## The setup script
 
-`setup.cmd` does the same install, and also closes rival RGB apps and [imports your SignalRGB layout](Importing-from-SignalRGB). It is not in the release. Download the [source](https://github.com/nchaudhury/canvas-led), put `canvas-led.exe` in that folder and double-click `setup.cmd`.
+`setup.cmd` is optional. It installs what is missing, closes rival RGB apps, blocks OpenRGB from the network and [imports your SignalRGB layout](Importing-from-SignalRGB).
 
-To see what it would fix without changing anything:
+Download the [source](https://github.com/nchaudhury/canvas-led), put `canvas-led.exe` in that folder and double-click `setup.cmd`. To only see what it would fix, run `setup.cmd -Probe`.
 
-```
-setup.cmd -Probe
-```
+## What it changes on your PC
 
-Each line says `ok` or `fix`.
+| Change | Made by | To undo it |
+|---|---|---|
+| OpenRGB in `C:\Program Files\Canvas LED\`, run as a Windows service | `canvas-led.exe`, if you have no OpenRGB | [Remove the service](#remove-it) and delete the folder |
+| [PawnIO](Hardware-and-OpenRGB#ram-and-motherboards) driver, if missing | The same step | Uninstall it in Windows **Settings** |
+| Firewall rule that blocks OpenRGB from the network | `setup.cmd` | [Remove the rule](#remove-it) |
 
-## Use your own OpenRGB
+With the lite exe, `setup.cmd` installs OpenRGB and PawnIO through winget. Uninstall both in **Settings**.
 
-Install it with `winget install OpenRGB.OpenRGB`. For RAM and motherboard lights, also run `winget install namazso.PawnIO` ([why](Hardware-and-OpenRGB#ram-and-motherboards)). Canvas LED starts it when nothing answers on port 6742.
+## Remove it
 
-**See also:** [Troubleshooting](Troubleshooting) · [Hardware and OpenRGB](Hardware-and-OpenRGB)
+1. Right-click the tray icon, switch off **Start with Windows**, then choose **Exit**.
+2. Delete the folder with the exe.
+3. If `C:\Program Files\Canvas LED\` exists, remove its service in an administrator PowerShell, then delete that folder. Skip this if the service belongs to an OpenRGB you installed yourself.
+
+   ```powershell
+   sc.exe stop OpenRGB
+   sc.exe delete OpenRGB
+   ```
+
+4. If you ran `setup.cmd`, remove the firewall rule the same way:
+
+   ```powershell
+   Remove-NetFirewallRule -Name CanvasLED-OpenRGB
+   ```
+
+**See also:** [Hardware and OpenRGB](Hardware-and-OpenRGB) · [Troubleshooting](Troubleshooting)

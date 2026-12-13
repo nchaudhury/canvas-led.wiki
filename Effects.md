@@ -20,27 +20,23 @@ Click a tile to switch effect. Each LED takes the effect's color at its [place o
 
 ## Settings
 
-Only the settings the effect uses are shown or enabled.
-
 | Setting | What it does |
 |---|---|
 | **Speed** | 0 to 3×. At 0 the effect freezes where it is |
 | **Brightness** | Dims the effect. Devices with [their own color](Using-the-Canvas#give-a-device-its-own-color) ignore it |
-| **Frame rate** | 10 to 144 fps, shared by all effects. 30 to 60 is plenty for most |
+| **Frame rate** | 10 to 144 fps, shared by all effects. 30 to 60 is plenty. RAM and graphics cards get [about 30](How-It-Works#why-it-stays-light) |
 | **Rainbow** | Replaces the first color with a slowly changing hue |
 | **Direction** | 0° is right, 90° is up. Scroll over the slider for single degrees, with `Shift` for 10 |
-| **Center X**, **Center Y** | Where Ripple and Spin start. A dot marks it on the canvas |
+| **Center X**, **Center Y** | Where Ripple and Spin start |
 
 ## Presets
 
-Every effect has four presets, **1** to **4**. Your changes go straight into the selected one, so there is nothing to save. An effect comes back with the preset you last used.
-
-Presets hold everything except the frame rate. They are part of the [layout](Using-the-Canvas#save), and `Ctrl+Z` undoes changes to them.
+Every effect has four presets, **1** to **4**. Changes go straight into the selected one, and `Ctrl+Z` undoes them. Presets hold everything except the frame rate and are part of the [layout](Using-the-Canvas#save).
 
 ## Colors
 
 ![The color picker](images/color-picker.png)
 
-Click a color to open the picker. Drag in the square and the hue bar, or click a ready-made color. The LEDs follow as you drag. Click outside it or press `Esc` to close.
+Click a color to open the picker. The LEDs follow as you drag.
 
-**See also:** [How effects work](How-It-Works#each-frame) · [Preset format](Configuration-File#preset-lines)
+**See also:** [How effects work](How-It-Works#each-frame) · [Preset format](Configuration-File#preset-lines) · [The effect does not move](Troubleshooting#the-effect-does-not-move)
