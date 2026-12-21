@@ -24,11 +24,13 @@ The bar below the canvas shows the keys that work right now. In the panel, click
 | Move | Drag it | Arrows; `Shift` for steps of 10 |
 | Resize | Drag its corner, or scroll over it | |
 | Rotate | **Rotation** in the panel | `R` |
+| Rename | Click its name in the panel | `F2` |
 | Hide, and turn its LEDs off | **Visible** in the panel | `H` |
 | [Strip length](Troubleshooting#a-strip-has-the-wrong-number-of-leds) | **LEDs** in the panel | `+` `−`; `Shift` for steps of 10 |
 | Undo (not strip length) | | `Ctrl+Z` |
 
 - **Show a hidden device:** select it in **Devices** and switch **Visible** on.
+- **Names:** `Enter` keeps what you typed, `Esc` does not. Erase the name to get the original back.
 - **Exact numbers:** drag X, Y, W or H sideways, scroll over it, or click it and type.
 - **Snap to grid:** dragging moves in steps of 2 units. Keys and typed numbers still reach every unit.
 
@@ -50,7 +52,7 @@ Everything on screen saves itself and comes back after a restart. Use these to k
 | **Save as** | `Ctrl+Shift+S` | Makes a new file. Appears once a layout is open |
 | **Load** | `Ctrl+O` | Opens a layout. `Ctrl+Z` takes you back |
 
-A [layout file](Configuration-File) holds the devices' places, their own colors and every [effect preset](Effects#presets).
+A [layout file](Configuration-File) holds the devices' places, names and own colors, and every [effect preset](Effects#presets).
 
 ## The tray
 

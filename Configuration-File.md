@@ -21,6 +21,7 @@ Plain text, one entry per line, with **tabs** between fields. The `effect` line 
 | `preset` | [One preset](#preset-lines) of one effect |
 | `item` | [One device](#item-lines) on the canvas |
 | `own` | A device's own color: `rrggbb`, key. Comes after its `item` |
+| `name` | The name [you gave a device](Using-the-Canvas#change), key. Comes after its `item` |
 | `shape` | [A fan or strip](#shape-lines) on a shared header |
 | `closed`, `snap`, `side` | Folded cards, [Snap to grid](Using-the-Canvas#change) and panel width. Only in `canvas-led.cfg` |
 | `file` | 1 if it has unsaved changes, then the path of the open layout. Only in `canvas-led.cfg` |

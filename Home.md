@@ -15,7 +15,7 @@ A small, fast RGB lighting app for Windows. Place your fans, strips and devices 
 | I want to… | Go to |
 |---|---|
 | Install, update or remove it | [Installation and Setup](Installation-and-Setup) |
-| Move, resize, hide or color a device | [Using the Canvas](Using-the-Canvas) |
+| Move, resize, rename, hide or color a device | [Using the Canvas](Using-the-Canvas) |
 | Tune an effect | [Effects](Effects) |
 | Check my hardware | [Hardware and OpenRGB](Hardware-and-OpenRGB) |
 | Bring my SignalRGB layout | [Importing from SignalRGB](Importing-from-SignalRGB) |
