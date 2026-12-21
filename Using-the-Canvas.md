@@ -28,9 +28,11 @@ The bar below the canvas shows the keys that work right now. In the panel, click
 | Hide, and turn its LEDs off | **Visible** in the panel | `H` |
 | [Strip length](Troubleshooting#a-strip-has-the-wrong-number-of-leds) | **LEDs** in the panel | `+` `−`; `Shift` for steps of 10 |
 | Undo (not strip length) | | `Ctrl+Z` |
+| Redo | | `Ctrl+Y` |
 
 - **Show a hidden device:** select it in **Devices** and switch **Visible** on.
 - **Names:** `Enter` keeps what you typed, `Esc` does not. Erase the name to get the original back.
+- **Redo** brings back what you undid, one step at a time, until you change something else.
 - **Exact numbers:** drag X, Y, W or H sideways, scroll over it, or click it and type.
 - **Snap to grid:** dragging moves in steps of 2 units. Keys and typed numbers still reach every unit.
 
